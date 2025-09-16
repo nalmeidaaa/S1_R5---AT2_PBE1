@@ -7,24 +7,20 @@ app.use(express.json());
 
 // const path = require("path")
 
-app.post("/alunos", (req, res) => {
+app.post("/soma", (req, res) => {
     try {
-        const { alunos, notas } = req.body;
-        console.log(alunos.nome + alunos.notas)
+        const { numeros } = req.body;
 
-        soma = alunos.notas.reduce(function (acumulador, valorAtual, indice, array) { // Esse reduce soma todos as notas
+        for (let i = 0; i < numeros.length; i++) {
+            if (numeros[i] == "" || isNaN(numeros[i] || numeros[i] == undefined)) {
+                res.status(400).json(`Erro: número(s) inválido.`)
+            }
+        }
+        soma = numeros.reduce(function (acumulador, valorAtual, indice, array) { // Esse reduce soma todos os números
             return acumulador + valorAtual
         })
-        media = soma/alunos.notas.length; // Aqui tira a média
-        let situacao = "";
 
-        if (media < 6) {  // Se a média for menor que 6, é reprovado, caso contrário, aprovado
-            situacao = "REPROVADO";
-        } else {
-            situacao = "APROVADO";
-        }
-        const nome = alunos.nome
-        res.status(201).json({ nome, media, situacao}); // Aqui devolve o nome, a média e a situação
+        res.status(201).json(`O valor da soma é: ${soma}`); // Aqui devolve o nome, a média e a situação
 
     } catch (error) {
         console.error("Erro: ", error);
