@@ -11,12 +11,12 @@ app.post("/soma", (req, res) => {
     try {
         const { numeros } = req.body;
 
-        for (let i = 0; i < numeros.length; i++) { // Esse looping, vê se cada número é inválido. Caso seja, dará um aviso, caso contrário, o código continuará normalmente
-            if (numeros[i] == "" || isNaN(numeros[i] || numeros[i] == undefined)) {
-                res.status(400).json(`Erro: número(s) inválido.`)
-            }
-        }
-        soma = numeros.reduce(function (acumulador, valorAtual, indice, array) { // Esse reduce soma todos os números
+    const numValidos = numeros.filter( //Esse filter filtra qual número é válido e qual não é
+              (num) => typeof num === "number" && !isNaN(num)
+        )
+
+
+        soma = numValidos.reduce(function (acumulador, valorAtual, indice, array) { // Esse reduce soma todos os números
             return acumulador + valorAtual
         })
 
