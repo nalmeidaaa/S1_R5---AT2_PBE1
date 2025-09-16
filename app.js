@@ -18,13 +18,14 @@ app.post("/alunos", (req, res) => {
         media = soma/alunos.notas.length; // Aqui tira a média
         let situacao = "";
 
-        if (media < 6) {
+        if (media < 6) {  // Se a média for menor que 6, é reprovado, caso contrário, aprovado
             situacao = "REPROVADO";
         } else {
             situacao = "APROVADO";
         }
         const nome = alunos.nome
-        res.status(201).json({ nome, media, situacao});
+        res.status(201).json({ nome, media, situacao}); // Aqui devolve o nome, a média e a situação
+
     } catch (error) {
         console.error("Erro: ", error);
         res.status(500).json({ errorMessage: error.message });
